@@ -1,0 +1,83 @@
+---
+import {
+  PUBLIC_FIREBASE_API_KEY,
+  PUBLIC_FIREBASE_APP_ID,
+  PUBLIC_FIREBASE_AUTH_DOMAIN,
+  PUBLIC_FIREBASE_PROJECT_ID,
+  PUBLIC_FIRESTORE_EMULATOR_HOST,
+} from "astro:env/client";
+import { LinksPage } from "@semio-community/ecosystem-site-core";
+import type { ContentSource } from "@semio-community/ecosystem-site-core/firestore";
+import { LiveLinksPage } from "@semio-community/ecosystem-site-core/firestore/live-links-page";
+import SiteShell from "@/layouts/SiteShell.astro";
+import { siteConfig } from "@/site.config";
+import { shouldShowDrafts } from "@/utils/drafts";
+
+/*
+ * The links themselves live in Firestore (`linkPages/<siteKey>`) and are
+ * read in the visitor's browser, so an edit in the Firebase console shows
+ * on the next page view without a rebuild. This page ships only the frame
+ * and a loading state; nothing about the links is baked into the build.
+ *
+ * It is deliberately unlisted: no nav entry, and allow-listed in the
+ * orphan-page check. It is the URL put in social bios and on slides.
+ */
+
+const meta = {
+  title: "Links",
+  description: "Quick links to what's happening across the Semio Community right now.",
+};
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const homeHref = `${base}/`;
+const brandIconSrc = `${base}/icon.svg`;
+
+const source: ContentSource | null =
+  PUBLIC_FIREBASE_API_KEY && PUBLIC_FIREBASE_PROJECT_ID
+    ? {
+        config: {
+          apiKey: PUBLIC_FIREBASE_API_KEY,
+          projectId: PUBLIC_FIREBASE_PROJECT_ID,
+          appId: PUBLIC_FIREBASE_APP_ID,
+          authDomain: PUBLIC_FIREBASE_AUTH_DOMAIN,
+        },
+        emulatorHost: PUBLIC_FIRESTORE_EMULATOR_HOST,
+      }
+    : null;
+
+// A build without Firebase config (a fork, or a local build with no
+// .env) still succeeds; the page says its links can't load instead.
+if (!source) {
+  console.warn(
+    "[links] PUBLIC_FIREBASE_API_KEY and PUBLIC_FIREBASE_PROJECT_ID are not set; /links/ will show its error state. See .env.example.",
+  );
+}
+
+const shared = {
+  fallbackTitle: siteConfig.title,
+  fallbackDescription: meta.description,
+  brandIconSrc,
+  homeHref,
+};
+---
+
+<SiteShell
+  title={meta.title}
+  description={meta.description}
+  ogImage="/og/links.png"
+  searchable={false}
+>
+  {
+    source ? (
+      <LiveLinksPage
+        client:load
+        source={source}
+        siteKey={siteConfig.siteKey}
+        includeDrafts={shouldShowDrafts()}
+        {...shared}
+      />
+    ) : (
+      <LinksPage status="error" {...shared} />
+    )
+  }
+</SiteShell>

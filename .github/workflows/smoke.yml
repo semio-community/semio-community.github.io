@@ -103,6 +103,13 @@ jobs:
 
       - name: Build site
         working-directory: site
+        env:
+          # Firebase web-app config for /links/ (public by design). Set once
+          # as organization or repository Actions variables.
+          PUBLIC_FIREBASE_API_KEY: ${{ vars.PUBLIC_FIREBASE_API_KEY }}
+          PUBLIC_FIREBASE_PROJECT_ID: ${{ vars.PUBLIC_FIREBASE_PROJECT_ID }}
+          PUBLIC_FIREBASE_APP_ID: ${{ vars.PUBLIC_FIREBASE_APP_ID }}
+          PUBLIC_FIREBASE_AUTH_DOMAIN: ${{ vars.PUBLIC_FIREBASE_AUTH_DOMAIN }}
         run: npm run build:site
 
       - name: Verify clean working tree

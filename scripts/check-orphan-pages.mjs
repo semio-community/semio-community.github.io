@@ -29,7 +29,8 @@ const configPath = join(root, "src/site.config.ts");
 // Intentionally-unlinked routes (home + error page by default). Add a
 // route here only if a page is deliberately reachable without a nav link
 // (e.g. linked from a bespoke component, or a legal/tooling page).
-const ALLOWLIST = ["/", "/404/"];
+// /links/ is shared off-site (social bios, slides) rather than navigated to.
+const ALLOWLIST = ["/", "/404/", "/links/"];
 
 function walk(dir) {
 	const out = [];

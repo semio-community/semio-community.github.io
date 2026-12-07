@@ -36,6 +36,10 @@ const STATIC_PAGES: Record<string, OgImageProps> = {
 		title: "Get Involved",
 		description: "Volunteer, donate, or collaborate on open robotics.",
 	},
+	links: {
+		title: "Links",
+		description: "Quick links to what's happening across the Semio Community right now.",
+	},
 };
 
 const BADGE_ICON_SIZE = 180;
@@ -60,7 +64,8 @@ const createBadgeIcon = (Icon: NavigationIcon) => {
 };
 
 function getBadgeIcon(page: string): React.ReactNode {
-	if (page === "home") {
+	// /links/ stands in for the whole community, so it carries the brand mark too.
+	if (page === "home" || page === "links") {
 		return React.createElement(
 			"svg",
 			{

@@ -144,6 +144,21 @@ Edit or add MDX files in `ecosystem-content-hub/content/<type>/`, then run the s
 
 See `@semio-community/ecosystem-content-schema` for the full schema per collection.
 
+### Live content: the `/links/` page
+
+`/links/` is the exception to the flow above. Its links live in Firestore
+(`linkPages/semio-community` in the `semio-community-sites` project) and
+are read in the visitor's browser, so an edit in the Firebase console
+shows on the next page view with no sync or build. How to edit them, and
+the project's rules and setup, are in
+[`ecosystem-content-hub/firebase/README.md`](https://github.com/semio-community/ecosystem-content-hub/blob/main/firebase/README.md).
+
+The build needs the project's public web-app config as
+`PUBLIC_FIREBASE_*` variables (see `.env.example`); in CI they come from
+Actions variables of the same names. Without them the build still
+succeeds and the page says its links can't load. The page is unlisted:
+it has no nav entry and is allow-listed in the orphan-page check.
+
 ## Adding Pages
 
 **Static page**: Add `src/pages/my-page.astro`, import `SiteShell`, render content.

@@ -201,6 +201,38 @@ export default defineConfig({
         access: "public",
         optional: true,
       }),
+      // Firebase web-app config for content read live in the browser
+      // (the /links/ page). These values identify the project and are
+      // public by design; Firestore security rules govern what they can
+      // read. Optional so a build without them still succeeds: the page
+      // then says its links can't load.
+      PUBLIC_FIREBASE_API_KEY: envField.string({
+        context: "client",
+        access: "public",
+        optional: true,
+      }),
+      PUBLIC_FIREBASE_PROJECT_ID: envField.string({
+        context: "client",
+        access: "public",
+        optional: true,
+      }),
+      PUBLIC_FIREBASE_APP_ID: envField.string({
+        context: "client",
+        access: "public",
+        optional: true,
+      }),
+      PUBLIC_FIREBASE_AUTH_DOMAIN: envField.string({
+        context: "client",
+        access: "public",
+        optional: true,
+      }),
+      // `host:port` of a local Firestore emulator, for developing against
+      // seeded data. Never set in CI.
+      PUBLIC_FIRESTORE_EMULATOR_HOST: envField.string({
+        context: "client",
+        access: "public",
+        optional: true,
+      }),
     },
   },
   server: {
