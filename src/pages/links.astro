@@ -6,7 +6,7 @@ import {
   PUBLIC_FIREBASE_PROJECT_ID,
   PUBLIC_FIRESTORE_EMULATOR_HOST,
 } from "astro:env/client";
-import { LinksPage } from "@semio-community/ecosystem-site-core";
+import { LinksPage } from "@semio-community/ecosystem-site-core/link-pages/page";
 import type { ContentSource } from "@semio-community/ecosystem-site-core/firestore";
 import { LiveLinksPage } from "@semio-community/ecosystem-site-core/firestore/live-links-page";
 import SiteShell from "@/layouts/SiteShell.astro";
@@ -19,8 +19,13 @@ import { shouldShowDrafts } from "@/utils/drafts";
  * on the next page view without a rebuild. This page ships only the frame
  * and a loading state; nothing about the links is baked into the build.
  *
- * It is deliberately unlisted: no nav entry, and allow-listed in the
- * orphan-page check. It is the URL put in social bios and on slides.
+ * It is deliberately left out of the navigation, and allow-listed in the
+ * orphan-page check: it is the URL put in social bios and on slides. It
+ * is still in the sitemap and open to search engines.
+ *
+ * It is the one page whose island fetches its own data, which the
+ * hydration policy otherwise rules out; docs/hydration-policy.md says
+ * why.
  */
 
 const meta = {
@@ -58,6 +63,7 @@ const shared = {
   fallbackDescription: meta.description,
   brandIconSrc,
   homeHref,
+  baseUrl: import.meta.env.BASE_URL,
 };
 ---
 

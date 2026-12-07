@@ -156,8 +156,10 @@ the project's rules and setup, are in
 The build needs the project's public web-app config as
 `PUBLIC_FIREBASE_*` variables (see `.env.example`); in CI they come from
 Actions variables of the same names. Without them the build still
-succeeds and the page says its links can't load. The page is unlisted:
-it has no nav entry and is allow-listed in the orphan-page check.
+succeeds and the page says its links can't load; the deploy workflow
+refuses to publish such a build. The page has no nav entry and is
+allow-listed in the orphan-page check, but it is in the sitemap and
+search engines can index it.
 
 ## Adding Pages
 
