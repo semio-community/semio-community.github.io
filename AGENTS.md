@@ -68,7 +68,7 @@ const events = await getCollection("events");
 ## Common Tasks
 
 ### Add a new content entry
-Content is synced from `ecosystem-content-hub`. To add content:
+Content is synced from `ecosystem-content-hub`. The one exception is `/links/`, whose links are read live from Firestore in the browser and edited in the Firebase console; see the README's "Live content" section and `ecosystem-content-hub/firebase/README.md`. To add any other content:
 1. Add the MDX file to the appropriate collection in `ecosystem-content-hub/content/<type>/`
 2. Run the site sync workflow, or copy the file directly to `src/content/<type>/`
 3. Set `visibility` in the frontmatter to control which sites show the entry

@@ -14,3 +14,8 @@ public/_astro/
 public/admin/assets/images/
 public/admin/src/assets/images/
 public/src/assets/images/
+
+# Local environment (see .env.example)
+.env
+.env.*
+!.env.example

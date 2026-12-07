@@ -43,6 +43,23 @@ jobs:
           registry-url: https://npm.pkg.github.com
           scope: "@semio-community"
 
+      # A build without these still succeeds, so without this check a
+      # missing variable would publish a /links/ page that can never load.
+      # Previews and smoke builds skip it on purpose: forks have no
+      # variables, and the page's error state is what they should show.
+      - name: Require Firebase config for /links/
+        env:
+          PUBLIC_FIREBASE_API_KEY: ${{ vars.PUBLIC_FIREBASE_API_KEY }}
+          PUBLIC_FIREBASE_PROJECT_ID: ${{ vars.PUBLIC_FIREBASE_PROJECT_ID }}
+        run: |
+          missing=""
+          [ -n "$PUBLIC_FIREBASE_API_KEY" ] || missing="$missing PUBLIC_FIREBASE_API_KEY"
+          [ -n "$PUBLIC_FIREBASE_PROJECT_ID" ] || missing="$missing PUBLIC_FIREBASE_PROJECT_ID"
+          if [ -n "$missing" ]; then
+            echo "::error::Actions variables not set:$missing. See .env.example and the README's /links/ section."
+            exit 1
+          fi
+
       - name: Install dependencies
         run: npm ci
         env:
@@ -61,6 +78,13 @@ jobs:
         run: npx astro check
 
       - name: Build site + search
+        env:
+          # Firebase web-app config for /links/ (public by design). Set once
+          # as organization or repository Actions variables.
+          PUBLIC_FIREBASE_API_KEY: ${{ vars.PUBLIC_FIREBASE_API_KEY }}
+          PUBLIC_FIREBASE_PROJECT_ID: ${{ vars.PUBLIC_FIREBASE_PROJECT_ID }}
+          PUBLIC_FIREBASE_APP_ID: ${{ vars.PUBLIC_FIREBASE_APP_ID }}
+          PUBLIC_FIREBASE_AUTH_DOMAIN: ${{ vars.PUBLIC_FIREBASE_AUTH_DOMAIN }}
         run: npm run build
 
       - name: Deploy to gh-pages branch (attempt 1)

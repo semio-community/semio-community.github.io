@@ -15,6 +15,12 @@ import type { SiteMeta } from "@/types";
 
 export interface Props extends SiteMeta {
   containerClassName?: string;
+  /**
+   * Whether the site search indexes this page. Pagefind indexes only
+   * pages that carry `data-pagefind-body`, so leaving it off drops the
+   * page from search, for pages whose content is filled in after load.
+   */
+  searchable?: boolean;
 }
 
 const {
@@ -25,6 +31,7 @@ const {
   articleDate,
   // Layout props
   containerClassName,
+  searchable = true,
 } = Astro.props as Props;
 
 // The parallax hex background is a site-wide branding element driven by
@@ -97,7 +104,7 @@ const navCollections = await buildNavCollections({
           <div
             class="m-auto grid grid-cols-1 min-h-screen grid-rows-[1fr_auto] px-4 md:px-8 w-full min-w-0 pt-18"
           >
-            <main id="main" class="relative grow" data-pagefind-body>
+            <main id="main" class="relative grow" data-pagefind-body={searchable ? "" : undefined}>
               <slot />
             </main>
             <Footer />

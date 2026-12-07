@@ -19,6 +19,7 @@ Updated: 2025-11-14
 | `EventsSections` | `client:load` | Handles filtering, grouping, and expanding/collapsing events on the client. The rest of `/events` stays SSR. |
 | `PersonPopover` | `client:idle` | Contributors popovers can hydrate lazily because they only appear on hover/click. Data is serialized on the server and passed as props. |
 | `RelatedItemsGrid` (cards slider) | `client:load` | React component controls grid switching + slider logic (only used where interactivity demands it). |
+| `LiveLinksPage` (`/links/`) | `client:load` | Reads its links from Firestore in the browser, so the page is the fetch: deferring it only delays the links. The one island that fetches its own data (see the exception under guideline 3). |
 | Future interactive leaves (nav/search popovers, modals) | Prefer `client:idle` / `client:visible` | Document new directives beside the component so reviewers can verify the justification. |
 
 ## Usage guidelines
@@ -29,5 +30,6 @@ Updated: 2025-11-14
    - `client:idle` for enhancements that can wait until the browser is idle.
    - `client:load` only when the UI must be ready at first paint (navigation, mission-critical forms).
 3. **Serialize data in `.astro`**: avoid fetching in hydrated components. Use the Astro route (or `SiteShell`) to load from `@/utils/collections`, transform the payloads, and pass only the fields the client needs.
+   - Exception: `/links/` reads its document from Firestore in the browser, because editors change it in the Firebase console and the change must show without a rebuild. Only the frame and a loading state are rendered at build time. Content that can wait for a sync and a build still belongs in the content hub and follows this rule.
 4. **Document exceptions**: if a component requires unusual hydration, update this file (or inline comments) so future contributors know why.
 5. **Measure**: when adding a new hydrated component, capture bundle size/Lighthouse numbers for the affected route and add a regression test if possible.
