@@ -1,4 +1,5 @@
 import HeroHeader, { type HeroHeadingTag } from "@/components/hero/HeroHeader";
+import { url } from "@/utils/url";
 
 export interface HeroSectionProps {
 	/**
@@ -60,19 +61,19 @@ export default function HeroSection({
 			actions={[
 				{
 					label: "Active Projects",
-					href: "/projects",
+					href: url("/projects"),
 					variant: "primary",
 					indicatorText: projectCount ? projectCount.toString() : undefined,
 				},
 				{
 					label: "Available Services",
-					href: "/services",
+					href: url("/services"),
 					variant: "secondary",
 					indicatorText: servicesCount ? servicesCount.toString() : undefined,
 				},
 				{
 					label: "Upcoming Events",
-					href: "/events",
+					href: url("/events"),
 					variant: "tertiary",
 					indicatorText: upcomingEventCount ? upcomingEventCount.toString() : undefined,
 				},
