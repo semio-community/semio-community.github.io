@@ -1,6 +1,7 @@
 ---
 import BaseHead from "@/components/BaseHead.astro";
 import { siteConfig } from "@/site.config";
+import { resolveSitePath } from "@/utils/url";
 
 interface Props {
   to: string;
@@ -16,7 +17,7 @@ const {
   delay = 0,
 } = Astro.props as Props;
 
-const targetUrl = new URL(to, Astro.url).href;
+const targetUrl = new URL(resolveSitePath(to), Astro.url).href;
 const refreshContent = `${delay};url=${targetUrl}`;
 ---
 

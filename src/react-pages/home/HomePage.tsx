@@ -37,16 +37,16 @@ export default function HomePage({ projectCount, featuredEventCount }: HomePageP
 						title: "Hardware",
 						description: "Community-driven robotics hardware platforms",
 						links: [
-							{ label: "Projects", href: "/projects#hardware" },
-							{ label: "Services", href: "/services#hardware" },
+							{ label: "Projects", href: url("/projects#hardware") },
+							{ label: "Services", href: url("/services#hardware") },
 						],
 					},
 					{
 						title: "Software",
 						description: "Open-source AI software tools and frameworks",
 						links: [
-							{ label: "Projects", href: "/projects#software" },
-							{ label: "Services", href: "/services#software" },
+							{ label: "Projects", href: url("/projects#software") },
+							{ label: "Services", href: url("/services#software") },
 						],
 					},
 					{
