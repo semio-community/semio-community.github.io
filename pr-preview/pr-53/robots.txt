@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /pr-preview/
+Allow: /
+Sitemap: https://semio.community/pr-preview/pr-53/sitemap-index.xml
