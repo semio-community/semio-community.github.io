@@ -1,8 +1,9 @@
 import {
 	CallToActionButton,
-	MarketingPage,
-	type MarketingPageContent,
+	ContentPage,
+	type ContentPageContent,
 } from "@semio-community/ecosystem-site-core";
+import { siteTheme } from "@/site.theme";
 import { CheckCircle } from "@solar-icons/react-perf/Bold";
 import {
 	Buildings2,
@@ -20,10 +21,10 @@ import {
 
 /**
  * Semio Community's Get Involved page content. The layout is the shared
- * `MarketingPage` content-block engine in site-core; this file supplies
+ * `ContentPage` content-block engine in site-core; this file supplies
  * only the copy/structure as data.
  */
-const content: MarketingPageContent = {
+const content: ContentPageContent = {
 	hero: {
 		icon: <UserPlusRounded className="w-16 h-16 text-accent-two" />,
 		title: "Get Involved",
@@ -45,7 +46,7 @@ const content: MarketingPageContent = {
 			id: "donate",
 			title: "Support Semio Community",
 			subtitle: "Your donations enable us to advance open science in robotics",
-			containerClassName: "max-w-5xl mx-auto",
+			width: "5xl",
 			blocks: [
 				{
 					kind: "box",
@@ -138,7 +139,7 @@ const content: MarketingPageContent = {
 			subtitle:
 				"Share your skills and passion to advance human-centered robotics and AI",
 			variant: "secondary",
-			containerClassName: "max-w-5xl mx-auto",
+			width: "5xl",
 			blocks: [
 				{
 					kind: "box",
@@ -193,7 +194,7 @@ const content: MarketingPageContent = {
 			title: "Join Our Mailing List",
 			subtitle: "Stay connected with the latest news, events, and opportunities",
 			variant: "tertiary",
-			containerClassName: "max-w-4xl mx-auto",
+			width: "4xl",
 			blocks: [
 				{
 					kind: "box",
@@ -267,5 +268,5 @@ const content: MarketingPageContent = {
 };
 
 export default function GetInvolvedPage() {
-	return <MarketingPage content={content} baseUrl={import.meta.env.BASE_URL} />;
+	return <ContentPage content={content} baseUrl={import.meta.env.BASE_URL} theme={siteTheme} />;
 }

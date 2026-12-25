@@ -9,6 +9,9 @@ import SkipLink from "@/components/layout/SkipLink";
 import ThemeProvider from "@/components/theme/ThemeProvider";
 import { menuLinks, siteConfig } from "@/site.config";
 import { buildNavCollections } from "@semio-community/ecosystem-site-core";
+import { themeAttributes, themeCss } from "@semio-community/ecosystem-site-core/theme";
+import type { SiteThemeSettings } from "@semio-community/ecosystem-site-core/theme";
+import { siteTheme } from "@/site.theme";
 import { buildFeaturedPropagation } from "@/utils/featured-propagation";
 import { isDraftVisible } from "@/utils/drafts";
 import type { SiteMeta } from "@/types";
@@ -21,6 +24,17 @@ export interface Props extends SiteMeta {
    * page from search, for pages whose content is filled in after load.
    */
   searchable?: boolean;
+  /**
+   * For pages built from sections, which set their own widths and run
+   * edge to edge: the shell gives the page no column, and only the footer
+   * keeps one.
+   */
+  fullWidth?: boolean;
+  /**
+   * Theme settings in place of the site's own, for a page that shows the
+   * site in another look (the layout lab).
+   */
+  theme?: SiteThemeSettings;
 }
 
 const {
@@ -32,7 +46,14 @@ const {
   // Layout props
   containerClassName,
   searchable = true,
+  fullWidth = false,
+  theme = siteTheme,
 } = Astro.props as Props;
+
+// Fonts and accents that differ from the shared theme, and the attributes
+// the section styles read for panels or bands and the header style.
+const siteThemeCss = themeCss(theme);
+const siteThemeAttributes = themeAttributes(theme);
 
 // The parallax hex background is a site-wide branding element driven by
 // `siteConfig.parallaxBackground` — not a per-page prop. Present =
@@ -60,6 +81,7 @@ const navCollections = await buildNavCollections({
 
 <!doctype html>
 <html
+  {...siteThemeAttributes}
   class="overflow-x-hidden grid scroll-pt-18 scroll-smooth font-sans text-text text-xl md:text-base antialiased"
   lang={siteConfig.lang}
 >
@@ -70,6 +92,7 @@ const navCollections = await buildNavCollections({
       ogImage={ogImage}
       articleDate={articleDate}
     />
+    {siteThemeCss && <style is:inline set:html={siteThemeCss} />}
   </head>
   <body class="relative min-h-screen w-full bg-surface">
     <ThemeProvider />
@@ -96,21 +119,40 @@ const navCollections = await buildNavCollections({
     }
 
     <div class="relative flex min-h-screen w-full flex-col">
-      <div class="relative flex min-h-screen w-full flex-1 m-auto max-w-6xl">
-        <div
-          id="container"
-          class={`relative m-auto max-w-4xl grow w-full min-w-0 ${containerClassName || ""}`}
-        >
-          <div
-            class="m-auto grid grid-cols-1 min-h-screen grid-rows-[1fr_auto] px-4 md:px-8 w-full min-w-0 pt-18"
-          >
-            <main id="main" class="relative grow" data-pagefind-body={searchable ? "" : undefined}>
+      {
+        fullWidth ? (
+          <>
+            <main
+              id="main"
+              class="relative grow w-full min-w-0 pt-18"
+              data-pagefind-body={searchable ? "" : undefined}
+            >
               <slot />
             </main>
-            <Footer />
+            <div class="relative m-auto max-w-4xl w-full min-w-0 px-4 md:px-8">
+              <Footer />
+            </div>
+          </>
+        ) : (
+          <div class="relative flex min-h-screen w-full flex-1 m-auto max-w-6xl">
+            <div
+              id="container"
+              class={`relative m-auto max-w-4xl grow w-full min-w-0 ${containerClassName || ""}`}
+            >
+              <div class="m-auto grid grid-cols-1 min-h-screen grid-rows-[1fr_auto] px-4 md:px-8 w-full min-w-0 pt-18">
+                <main
+                  id="main"
+                  class="relative grow"
+                  data-pagefind-body={searchable ? "" : undefined}
+                >
+                  <slot />
+                </main>
+                <Footer />
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
+        )
+      }
     </div>
     {/*
       Tooltips for statically-rendered content. Almost everything below
@@ -124,6 +166,16 @@ const navCollections = await buildNavCollections({
       import { initTooltips } from "@semio-community/ecosystem-site-core/tooltip";
 
       initTooltips();
+    </script>
+    {/*
+      Behaviour for content blocks in statically-rendered pages: tabs show
+      as a row of tabs while their labels fit, and stay collapsible panels
+      without it. See `block-scripts.ts` in site-core.
+    */}
+    <script>
+      import { initBlockScripts } from "@semio-community/ecosystem-site-core/block-scripts";
+
+      initBlockScripts();
     </script>
   </body>
 </html>

@@ -1,9 +1,10 @@
 import HugeUserGroup from "@/components/icons/HugeUserGroup";
 import {
 	CallToActionButton,
-	MarketingPage,
-	type MarketingPageContent,
+	ContentPage,
+	type ContentPageContent,
 } from "@semio-community/ecosystem-site-core";
+import { siteTheme } from "@/site.theme";
 import {
 	BoxMinimalistic,
 	CartLarge2,
@@ -44,7 +45,7 @@ const requestCta = (
 		),
 	});
 
-const content: MarketingPageContent = {
+const content: ContentPageContent = {
 	hero: {
 		icon: <UserHandUp className="w-16 h-16 text-accent-two" />,
 		title: "Services",
@@ -63,7 +64,7 @@ const content: MarketingPageContent = {
 			subtitle:
 				"Comprehensive support for scaling robotics hardware development and deployment",
 			variant: "primary",
-			containerClassName: "max-w-6xl mx-auto",
+			width: "6xl",
 			blocks: [
 				{
 					kind: "featureCards",
@@ -89,7 +90,7 @@ const content: MarketingPageContent = {
 			title: "Software Services",
 			subtitle: "Supporting the transition from research code to production-ready systems",
 			variant: "secondary",
-			containerClassName: "max-w-6xl mx-auto",
+			width: "6xl",
 			blocks: [
 				{
 					kind: "featureCards",
@@ -116,7 +117,7 @@ const content: MarketingPageContent = {
 			title: "Research Services",
 			subtitle: "Comprehensive support for conducting replicable HRI research and studies",
 			variant: "tertiary",
-			containerClassName: "max-w-5xl mx-auto",
+			width: "5xl",
 			blocks: [
 				{
 					kind: "featureCards",
@@ -141,7 +142,7 @@ const content: MarketingPageContent = {
 			id: "benefits",
 			title: "Why Choose Our Services?",
 			subtitle: "Benefits of working with the Semio Community",
-			containerClassName: "max-w-5xl mx-auto",
+			width: "5xl",
 			blocks: [
 				{
 					kind: "benefits",
@@ -158,7 +159,7 @@ const content: MarketingPageContent = {
 			id: "process",
 			title: "How It Works",
 			subtitle: "Simple steps to access our services",
-			containerClassName: "max-w-4xl mx-auto",
+			width: "4xl",
 			blocks: [
 				{
 					kind: "steps",
@@ -173,7 +174,8 @@ const content: MarketingPageContent = {
 		},
 		{
 			id: "get-started",
-			containerClassName: "max-w-4xl mx-auto text-center",
+			width: "4xl",
+			align: "center",
 			blocks: [
 				{
 					kind: "heading",
@@ -198,5 +200,5 @@ const content: MarketingPageContent = {
 };
 
 export default function ServicesPage() {
-	return <MarketingPage content={content} baseUrl={import.meta.env.BASE_URL} />;
+	return <ContentPage content={content} baseUrl={import.meta.env.BASE_URL} theme={siteTheme} />;
 }
