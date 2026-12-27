@@ -7,13 +7,13 @@ export interface HeroSectionProps {
 	 */
 	projectCount: number;
 	/**
-	 * Count of upcoming/featured events to display.
+	 * Count of events that have not ended.
 	 */
 	upcomingEventCount: number;
 	/**
-	 * Count of available services. Defaults to the current site constant.
+	 * Count of the services the Services page lists.
 	 */
-	servicesCount?: number;
+	servicesCount: number;
 	/**
 	 * If provided, overrides the default heading level (h1).
 	 */
@@ -34,7 +34,7 @@ export interface HeroSectionProps {
 export default function HeroSection({
 	projectCount,
 	upcomingEventCount,
-	servicesCount = 18,
+	servicesCount,
 	as: HeadingTag = "h1",
 }: HeroSectionProps) {
 	const titleNode = (

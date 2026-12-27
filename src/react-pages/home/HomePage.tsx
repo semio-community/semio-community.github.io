@@ -10,9 +10,10 @@ import React from "react";
 export interface HomePageProps {
 	projectCount: number;
 	featuredEventCount: number;
+	servicesCount: number;
 }
 
-export default function HomePage({ projectCount, featuredEventCount }: HomePageProps) {
+export default function HomePage({ projectCount, featuredEventCount, servicesCount }: HomePageProps) {
 	return (
 		<div className="space-y-12">
 			<div
@@ -26,7 +27,11 @@ export default function HomePage({ projectCount, featuredEventCount }: HomePageP
 					marginRight: "-50vw",
 				}}
 			>
-				<HeroSection projectCount={projectCount} upcomingEventCount={featuredEventCount} />
+				<HeroSection
+					projectCount={projectCount}
+					upcomingEventCount={featuredEventCount}
+					servicesCount={servicesCount}
+				/>
 			</div>
 
 			<MissionSection />

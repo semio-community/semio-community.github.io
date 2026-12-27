@@ -1,6 +1,7 @@
 ---
 import SiteShell from "@/layouts/SiteShell.astro";
 import ServicesPage from "@/react-pages/services/ServicesPage";
+import { siteCountValues } from "@/site.counts";
 
 const meta = {
   title: "Services",
@@ -16,5 +17,5 @@ const ogImage = "/og/services.png";
   ogImage={ogImage}
   fullWidth
 >
-  <ServicesPage />
+  <ServicesPage countValues={siteCountValues} />
 </SiteShell>
