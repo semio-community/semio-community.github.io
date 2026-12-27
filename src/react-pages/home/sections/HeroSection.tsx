@@ -11,6 +11,11 @@ export interface HeroSectionProps {
 	 */
 	upcomingEventCount: number;
 	/**
+	 * The days each upcoming event counts on (the count's `days`), so the
+	 * figure is recounted on the reader's own day.
+	 */
+	upcomingEventDays?: readonly string[];
+	/**
 	 * Count of the services the Services page lists.
 	 */
 	servicesCount: number;
@@ -34,6 +39,7 @@ export interface HeroSectionProps {
 export default function HeroSection({
 	projectCount,
 	upcomingEventCount,
+	upcomingEventDays,
 	servicesCount,
 	as: HeadingTag = "h1",
 }: HeroSectionProps) {
@@ -76,6 +82,7 @@ export default function HeroSection({
 					href: url("/events"),
 					variant: "tertiary",
 					indicatorText: upcomingEventCount ? upcomingEventCount.toString() : undefined,
+					indicatorDays: upcomingEventDays,
 				},
 			]}
 		/>

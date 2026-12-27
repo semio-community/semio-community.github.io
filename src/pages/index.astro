@@ -13,6 +13,7 @@ import { siteCountValues } from "@/site.counts";
 // once per build by the same rules as the lists they summarise.
 const projectCount = siteCountValues["projects.all"];
 const featuredEventCount = siteCountValues["events.upcoming"].value;
+const featuredEventDays = siteCountValues["events.upcoming"].days;
 const servicesCount = siteCountValues["semio-community.services"];
 
 const pageTitle = "Home";
@@ -28,6 +29,7 @@ const ogImage = "/og/home.png";
       <HomePage
         projectCount={projectCount}
         featuredEventCount={featuredEventCount}
+        featuredEventDays={featuredEventDays}
         servicesCount={servicesCount}
       />
     </SiteShell>

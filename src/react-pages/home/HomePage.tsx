@@ -10,10 +10,12 @@ import React from "react";
 export interface HomePageProps {
 	projectCount: number;
 	featuredEventCount: number;
+	/** The days each upcoming event counts on, so the count follows the reader's day. */
+	featuredEventDays?: readonly string[];
 	servicesCount: number;
 }
 
-export default function HomePage({ projectCount, featuredEventCount, servicesCount }: HomePageProps) {
+export default function HomePage({ projectCount, featuredEventCount, featuredEventDays, servicesCount }: HomePageProps) {
 	return (
 		<div className="space-y-12">
 			<div
@@ -30,6 +32,7 @@ export default function HomePage({ projectCount, featuredEventCount, servicesCou
 				<HeroSection
 					projectCount={projectCount}
 					upcomingEventCount={featuredEventCount}
+					upcomingEventDays={featuredEventDays}
 					servicesCount={servicesCount}
 				/>
 			</div>
