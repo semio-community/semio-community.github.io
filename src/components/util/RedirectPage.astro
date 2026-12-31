@@ -25,13 +25,10 @@ const refreshContent = `${delay};url=${targetUrl}`;
 <html lang={siteConfig.lang}>
   <head>
     <BaseHead title={title} description={description} />
+    {/* Enough on its own: it needs no script, and browsers replace this page
+        in the history, so Back returns to the page the reader came from. */}
     <meta http-equiv="refresh" content={refreshContent} />
     <link rel="canonical" href={targetUrl} />
-    <script is:inline>
-      {
-        `setTimeout(() => { window.location.replace(${JSON.stringify(targetUrl)}); }, ${delay} * 1000);`;
-      }
-    </script>
   </head>
   <body
     class="min-h-screen flex items-center justify-center bg-surface text-accent-base"
