@@ -28,11 +28,10 @@ const refreshContent = `${delay};url=${targetPath}`;
 <!doctype html>
 <html lang={siteConfig.lang}>
   <head>
-    <BaseHead title={title} description={description} />
+    <BaseHead title={title} description={description} canonical={targetUrl} />
     {/* Enough on its own: it needs no script, and browsers replace this page
         in the history, so Back returns to the page the reader came from. */}
     <meta http-equiv="refresh" content={refreshContent} />
-    <link rel="canonical" href={targetUrl} />
   </head>
   <body
     class="min-h-screen flex items-center justify-center bg-surface text-accent-base"
