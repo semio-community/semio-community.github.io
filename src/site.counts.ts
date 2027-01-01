@@ -1,6 +1,6 @@
 import { SITE_COUNTS, siteCountsFor } from "@semio-community/ecosystem-content-schema";
 import { assertCountValues, countSectionItems, type CountValues } from "@semio-community/ecosystem-site-core";
-import { servicesSections } from "@/react-pages/services/ServicesPage";
+import services from "@/page-data/services.json";
 import { siteConfig } from "@/site.config";
 import { countProjects, countUpcomingEvents } from "@/utils/collections";
 
@@ -20,10 +20,10 @@ export const siteCounts = siteCountsFor(SITE_COUNTS, siteConfig.siteKey);
 export const siteCountValues = {
 	"projects.all": await countProjects(),
 	"events.upcoming": await countUpcomingEvents(),
-	"semio-community.services": countSectionItems(servicesSections, ["hardware", "software", "research"]),
-	"semio-community.hardware-services": countSectionItems(servicesSections, ["hardware"]),
-	"semio-community.software-services": countSectionItems(servicesSections, ["software"]),
-	"semio-community.research-services": countSectionItems(servicesSections, ["research"]),
+	"semio-community.services": countSectionItems(services.sections, ["hardware", "software", "research"]),
+	"semio-community.hardware-services": countSectionItems(services.sections, ["hardware"]),
+	"semio-community.software-services": countSectionItems(services.sections, ["software"]),
+	"semio-community.research-services": countSectionItems(services.sections, ["research"]),
 } satisfies CountValues;
 
 assertCountValues(siteCounts, siteCountValues);

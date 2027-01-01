@@ -1,0 +1,291 @@
+{
+	"meta": {
+		"title": "Services",
+		"description": "Comprehensive support services for robotics hardware development, software engineering, and research programs in human-robot interaction",
+		"ogImage": "/og/services.png"
+	},
+	"hero": {
+		"icon": "solar:user-hand-up-line-duotone",
+		"iconTone": "accent-two",
+		"title": "Services",
+		"description": "Comprehensive support services to accelerate your robotics development, from hardware manufacturing to software deployment and research facilitation.",
+		"actions": [
+			{
+				"href": "#hardware",
+				"label": "Hardware Services",
+				"indicator": {
+					"count": "semio-community.hardware-services"
+				}
+			},
+			{
+				"href": "#software",
+				"label": "Software Services",
+				"variant": "secondary",
+				"indicator": {
+					"count": "semio-community.software-services"
+				}
+			},
+			{
+				"href": "#research",
+				"label": "Research Services",
+				"variant": "tertiary",
+				"indicator": {
+					"count": "semio-community.research-services"
+				}
+			}
+		]
+	},
+	"sections": [
+		{
+			"id": "hardware",
+			"title": "Hardware Services",
+			"subtitle": "Comprehensive support for scaling robotics hardware development and deployment",
+			"variant": "primary",
+			"blocks": [
+				{
+					"kind": "featureCards",
+					"variant": "primary",
+					"columns": "1-2-3",
+					"items": [
+						{
+							"icon": "solar:settings-minimalistic-line-duotone",
+							"title": "Design",
+							"description": "Expert guidance on making your robotic designs ready for scale manufacturing"
+						},
+						{
+							"icon": "solar:box-minimalistic-line-duotone",
+							"title": "Manufacturing",
+							"description": "End-to-end scale manufacturing services for robotics hardware"
+						},
+						{
+							"icon": "solar:database-line-duotone",
+							"title": "Inventory",
+							"description": "Storage and inventory solutions for robotics components"
+						},
+						{
+							"icon": "solar:cart-large-2-line-duotone",
+							"title": "Sales",
+							"description": "Make your hardware available to the broader robotics community"
+						},
+						{
+							"icon": "solar:delivery-line-duotone",
+							"title": "Shipping",
+							"description": "Worldwide distribution of your robotics hardware platforms"
+						},
+						{
+							"icon": "solar:headphones-round-line-duotone",
+							"title": "Support",
+							"description": "Ongoing technical support for your robotics hardware platforms"
+						}
+					]
+				},
+				{
+					"kind": "ctaPrompt",
+					"text": "From initial design to global distribution, we provide end-to-end support for your robotics hardware projects.",
+					"button": {
+						"href": "https://forms.gle/5iiaThSsGUMzXWsu6",
+						"label": "Request Hardware Services"
+					}
+				}
+			]
+		},
+		{
+			"id": "software",
+			"title": "Software Services",
+			"subtitle": "Supporting the transition from research code to production-ready systems",
+			"variant": "secondary",
+			"blocks": [
+				{
+					"kind": "featureCards",
+					"variant": "secondary",
+					"columns": "1-2-3",
+					"items": [
+						{
+							"icon": "solar:code-2-line-duotone",
+							"title": "Code Refactoring",
+							"description": "Transform research code into production-ready software with industry best practices"
+						},
+						{
+							"icon": "solar:users-group-two-rounded-line-duotone",
+							"title": "Community Pool",
+							"description": "Contribute to open projects and earn rewards for solving community challenges"
+						},
+						{
+							"icon": "solar:shield-check-line-duotone",
+							"title": "Quality Assurance",
+							"description": "Comprehensive testing and validation for robotics applications"
+						},
+						{
+							"icon": "solar:document-line-duotone",
+							"title": "Documentation",
+							"description": "Clear, comprehensive documentation for all software projects"
+						},
+						{
+							"icon": "solar:square-academic-cap-line-duotone",
+							"title": "Training",
+							"description": "Learn best practices for developing HRI software systems"
+						},
+						{
+							"icon": "solar:headphones-round-line-duotone",
+							"title": "Support",
+							"description": "Ongoing technical support for your robotics software tools and frameworks"
+						}
+					]
+				},
+				{
+					"kind": "ctaPrompt",
+					"text": "Transform your research code into robust, production-ready systems with our comprehensive software services.",
+					"button": {
+						"href": "https://forms.gle/5iiaThSsGUMzXWsu6",
+						"label": "Request Software Services",
+						"variant": "secondary"
+					}
+				}
+			]
+		},
+		{
+			"id": "research",
+			"title": "Research Services",
+			"subtitle": "Comprehensive support for conducting replicable HRI research and studies",
+			"variant": "tertiary",
+			"blocks": [
+				{
+					"kind": "featureCards",
+					"variant": "tertiary",
+					"items": [
+						{
+							"icon": "solar:test-tube-line-duotone",
+							"title": "Replication Studies",
+							"description": "Plan, pre-register, and execute confirmatory studies with standardized protocols"
+						},
+						{
+							"icon": "solar:document-line-duotone",
+							"title": "Grants",
+							"description": "Identify, develop, and coordinate submissions for research funding"
+						},
+						{
+							"icon": "solar:users-group-two-rounded-line-duotone",
+							"title": "Broader Impacts",
+							"description": "Design and deliver activities and artifacts that meet program requirements"
+						},
+						{
+							"icon": "solar:square-academic-cap-line-duotone",
+							"title": "Events",
+							"description": "Plan, host, and support workshops, user studies, and symposia for the community"
+						},
+						{
+							"icon": "hugeicons:user-group",
+							"title": "Populations",
+							"description": "Recruit diverse in-person and remote participants, including special populations"
+						},
+						{
+							"icon": "solar:chart-2-line-duotone",
+							"title": "Analysis",
+							"description": "Build robust pipelines for data cleaning, statistical modeling, and visualization"
+						}
+					]
+				},
+				{
+					"kind": "ctaPrompt",
+					"text": "Enable reproducible, scalable research with our comprehensive study support services.",
+					"button": {
+						"href": "https://forms.gle/5iiaThSsGUMzXWsu6",
+						"label": "Request Research Services",
+						"variant": "tertiary"
+					}
+				}
+			]
+		},
+		{
+			"id": "benefits",
+			"title": "Why Choose Our Services?",
+			"subtitle": "Benefits of working with the Semio Community",
+			"blocks": [
+				{
+					"kind": "benefits",
+					"items": [
+						{
+							"icon": "solar:verified-check-line-duotone",
+							"tone": "accent-one",
+							"title": "Community-Driven",
+							"description": "Benefit from collective expertise and shared resources across the entire HRI community."
+						},
+						{
+							"icon": "solar:rocket-line-duotone",
+							"tone": "accent-two",
+							"title": "Accelerate Development",
+							"description": "Speed up your time to market with proven solutions and expert guidance."
+						},
+						{
+							"icon": "solar:shield-check-line-duotone",
+							"tone": "special",
+							"title": "Quality Assurance",
+							"description": "Ensure reliability and robustness with industry-standard testing and validation."
+						},
+						{
+							"icon": "solar:users-group-two-rounded-line-duotone",
+							"tone": "green",
+							"title": "Global Network",
+							"description": "Connect with researchers, developers, and industry partners worldwide."
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "process",
+			"title": "How It Works",
+			"subtitle": "Simple steps to access our services",
+			"blocks": [
+				{
+					"kind": "steps",
+					"items": [
+						{
+							"title": "Contact Us",
+							"description": "Reach out through our Get Involved page to discuss your project needs and requirements."
+						},
+						{
+							"title": "Consultation",
+							"description": "We'll work with you to understand your goals and recommend the best services for your needs."
+						},
+						{
+							"title": "Implementation",
+							"description": "Our expert team will deliver the services, keeping you informed throughout the process."
+						},
+						{
+							"title": "Ongoing Support",
+							"description": "Continue to benefit from community support and updates as your project evolves."
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "get-started",
+			"align": "center",
+			"blocks": [
+				{
+					"kind": "heading",
+					"text": "Ready to Get Started?",
+					"level": 2,
+					"look": "closing"
+				},
+				{
+					"kind": "prose",
+					"text": "Whether you're developing hardware, software, or conducting research, our services can help you achieve your goals faster and more effectively.",
+					"look": "lead"
+				},
+				{
+					"kind": "cta",
+					"layout": "row",
+					"buttons": [
+						{
+							"href": "https://forms.gle/5iiaThSsGUMzXWsu6",
+							"label": "Request Services"
+						}
+					]
+				}
+			]
+		}
+	]
+}

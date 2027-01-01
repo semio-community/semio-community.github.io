@@ -1,35 +1,6 @@
 ---
-import SiteShell from "@/layouts/SiteShell.astro";
-import HomePage from "@/react-pages/home/HomePage";
-
-import "../styles/global.css";
-import "../assets/fonts/Gilroy.css";
-
-import { siteConfig } from "@/site.config";
-
-import { siteCountValues } from "@/site.counts";
-
-// The figures the home page shows are the site's shared counts, worked out
-// once per build by the same rules as the lists they summarise.
-const projectCount = siteCountValues["projects.all"];
-const featuredEventCount = siteCountValues["events.upcoming"].value;
-const featuredEventDays = siteCountValues["events.upcoming"].days;
-const servicesCount = siteCountValues["semio-community.services"];
-
-const pageTitle = "Home";
-const description = siteConfig.description;
-const ogImage = "/og/home.png";
+import DataPage from "@/layouts/DataPage.astro";
+import data from "@/page-data/home.json";
 ---
 
-    <SiteShell
-  title={pageTitle}
-  description={description}
-  ogImage={ogImage}
->
-      <HomePage
-        projectCount={projectCount}
-        featuredEventCount={featuredEventCount}
-        featuredEventDays={featuredEventDays}
-        servicesCount={servicesCount}
-      />
-    </SiteShell>
+<DataPage data={data} />

@@ -5,7 +5,7 @@
  * supplies only the site-specific connect/CTA section (the donate block
  * via the local ConnectSection).
  */
-import ConnectSection from "@/react-pages/home/sections/ConnectSection";
+import ConnectSection from "@/components/sections/ConnectSection";
 import {
 	type ProjectsPageContent,
 	ProjectsPage as ProjectsPageLayout,
