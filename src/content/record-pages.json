@@ -22,5 +22,8 @@
 		"/research/quori-awardees-university-of-washington/": "https://quori.org/research/quori-awardees-university-of-washington/",
 		"/research/quori-awardees-university-of-wisconsin-madison/": "https://quori.org/research/quori-awardees-university-of-wisconsin-madison/"
 	},
-	"preferred": {}
+	"preferred": {
+		"/events/hri-2026-tutorial/": "https://vizij.ai/events/hri-2026-tutorial/",
+		"/events/hri-2027-tutorial/": "https://vizij.ai/events/hri-2027-tutorial/"
+	}
 }
