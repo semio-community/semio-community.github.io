@@ -21,7 +21,7 @@ import { remarkAdmonitions } from "./src/plugins/remark-admonitions"; /* add adm
 import { remarkReadingTime } from "./src/plugins/remark-reading-time";
 
 // Rehype plugins
-import { rehypeBasePathContent } from "@semio-community/ecosystem-site-core";
+import { rehypeBasePathContent, remarkEventTimes } from "@semio-community/ecosystem-site-core";
 import rehypeExternalLinks from "rehype-external-links";
 import rehypeUnwrapImages from "rehype-unwrap-images";
 
@@ -102,6 +102,7 @@ export default defineConfig({
     processor: unified({
       remarkPlugins: [
         remarkGfm,
+        remarkEventTimes,
         remarkReadingTime,
         remarkDirective,
         remarkAdmonitions,
