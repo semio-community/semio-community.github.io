@@ -73,6 +73,8 @@ Content is synced from `ecosystem-content-hub`. The one exception is `/links/`, 
 2. Run the site sync workflow, or copy the file directly to `src/content/<type>/`
 3. Set `visibility` in the frontmatter to control which sites show the entry
 
+The sync also writes `src/content/record-pages.json`: where the pages of records this site leaves out are, and the original of each page here that belongs to another site (`preferredSite` in the hub). The redirects, the canonical addresses and the sitemap read it through `src/data/record-pages.ts`. Don't edit it by hand.
+
 To add directly without the hub sync, place the MDX file in `src/content/<type>/` matching the schema from `@semio-community/ecosystem-content-schema`.
 
 ### Add a new page

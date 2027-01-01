@@ -1,0 +1,26 @@
+{
+	"elsewhere": {
+		"/events/aaai-2016-sss/": "https://quori.org/events/aaai-2016-sss/",
+		"/events/rss-2016-quori-workshop/": "https://quori.org/events/rss-2016-quori-workshop/",
+		"/organizations/carnegie-mellon-university/": "https://quori.org/organizations/carnegie-mellon-university/",
+		"/organizations/johns-hopkins-hospital/": "https://quori.org/organizations/johns-hopkins-hospital/",
+		"/organizations/johns-hopkins-university/": "https://quori.org/organizations/johns-hopkins-university/",
+		"/organizations/saint-louis-university/": "https://quori.org/organizations/saint-louis-university/",
+		"/organizations/southern-illinois-university-edwardsville/": "https://quori.org/organizations/southern-illinois-university-edwardsville/",
+		"/organizations/university-of-california-san-diego/": "https://quori.org/organizations/university-of-california-san-diego/",
+		"/organizations/university-of-nevada-reno/": "https://quori.org/organizations/university-of-nevada-reno/",
+		"/organizations/university-of-washington/": "https://quori.org/organizations/university-of-washington/",
+		"/organizations/university-of-wisconsin-madison/": "https://quori.org/organizations/university-of-wisconsin-madison/",
+		"/research/quori-awardees-carnegie-mellon-university/": "https://quori.org/research/quori-awardees-carnegie-mellon-university/",
+		"/research/quori-awardees-johns-hopkins-university-hospital/": "https://quori.org/research/quori-awardees-johns-hopkins-university-hospital/",
+		"/research/quori-awardees-oregon-state-university/": "https://quori.org/research/quori-awardees-oregon-state-university/",
+		"/research/quori-awardees-saint-louis-siu-edwardsville/": "https://quori.org/research/quori-awardees-saint-louis-siu-edwardsville/",
+		"/research/quori-awardees-uc-san-diego/": "https://quori.org/research/quori-awardees-uc-san-diego/",
+		"/research/quori-awardees-university-of-nevada-reno/": "https://quori.org/research/quori-awardees-university-of-nevada-reno/",
+		"/research/quori-awardees-university-of-pennsylvania-modlab/": "https://quori.org/research/quori-awardees-university-of-pennsylvania-modlab/",
+		"/research/quori-awardees-university-of-southern-california-interaction-lab/": "https://quori.org/research/quori-awardees-university-of-southern-california-interaction-lab/",
+		"/research/quori-awardees-university-of-washington/": "https://quori.org/research/quori-awardees-university-of-washington/",
+		"/research/quori-awardees-university-of-wisconsin-madison/": "https://quori.org/research/quori-awardees-university-of-wisconsin-madison/"
+	},
+	"preferred": {}
+}
