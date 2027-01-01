@@ -23,9 +23,8 @@ const refreshContent = `${delay};url=${targetUrl}`;
 <!doctype html>
 <html lang={siteConfig.lang}>
   <head>
-    <BaseHead title={title} description={description} />
+    <BaseHead title={title} description={description} canonical={targetUrl} />
     <meta http-equiv="refresh" content={refreshContent} />
-    <link rel="canonical" href={targetUrl} />
     <script is:inline>
       {
         `setTimeout(() => { window.location.replace(${JSON.stringify(targetUrl)}); }, ${delay} * 1000);`;
