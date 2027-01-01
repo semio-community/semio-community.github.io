@@ -1,25 +1,6 @@
 ---
-import SiteShell from "@/layouts/SiteShell.astro";
-import GetInvolvedPage from "@/react-pages/get-involved/GetInvolvedPage";
-
-const meta = {
-  title: "Get Involved",
-  description:
-    "Join the Semio Community - donate, volunteer, and help advance human-centered robotics and AI",
-};
-const ogImage = "/og/get-involved.png";
-
-// Volunteer opportunities section removed per specification.
-
-// Donation impacts section removed per specification.
-
-// Membership benefits section removed per specification.
+import DataPage from "@/layouts/DataPage.astro";
+import data from "@/page-data/get-involved.json";
 ---
 
-    <SiteShell
-  title={meta.title}
-  description={meta.description}
-  ogImage={ogImage}
->
-      <GetInvolvedPage />
-    </SiteShell>
+<DataPage data={data} />

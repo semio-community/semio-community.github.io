@@ -10,7 +10,7 @@ export type { EventsPageProps } from "@semio-community/ecosystem-site-core";
 
 const footerSection = (
 	<Section id="events-contribute" title="Partner for an Event">
-		<div className="max-w-4xl mx-auto text-center">
+		<div className="esc-text text-center">
 			<p className="mb-8 -mt-6 md:-mt-8">
 				Planning a conference, workshop, or other community gathering?
 				<br />

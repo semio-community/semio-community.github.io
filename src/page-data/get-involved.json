@@ -1,0 +1,236 @@
+{
+	"meta": {
+		"title": "Get Involved",
+		"description": "Join the Semio Community - donate, volunteer, and help advance human-centered robotics and AI",
+		"ogImage": "/og/get-involved.png"
+	},
+	"hero": {
+		"icon": "solar:user-plus-rounded-line-duotone",
+		"iconTone": "accent-two",
+		"title": "Get Involved",
+		"description": "Be part of a global community advancing human-centered robotics and AI. Your support helps us foster reproducible science and develop reusable systems for human-robot interaction.",
+		"actions": [
+			{
+				"href": "#donate",
+				"label": "Make a Donation"
+			},
+			{
+				"href": "#volunteer",
+				"label": "Volunteer",
+				"variant": "secondary"
+			},
+			{
+				"href": "#mailing-list",
+				"label": "Join the Mailing List",
+				"variant": "tertiary"
+			}
+		]
+	},
+	"sections": [
+		{
+			"id": "donate",
+			"title": "Support Semio Community",
+			"subtitle": "Your donations enable us to advance open science in robotics",
+			"blocks": [
+				{
+					"kind": "box",
+					"look": "highlight",
+					"children": [
+						{
+							"kind": "heading",
+							"text": "Why Your Support Matters",
+							"level": 3,
+							"look": "feature"
+						},
+						{
+							"kind": "prose",
+							"text": "As a 501(c)(3) nonprofit organization, we rely on donations to sustain our mission of making robotics research more accessible, reproducible, and impactful."
+						},
+						{
+							"kind": "pillars",
+							"items": [
+								{
+									"icon": "solar:shield-check-line-duotone",
+									"title": "Tax Deductible",
+									"description": "All donations are tax-deductible to the fullest extent of the law"
+								},
+								{
+									"icon": "solar:eye-line-duotone",
+									"title": "Transparent",
+									"description": "Annual reports show exactly how your donations are used"
+								},
+								{
+									"icon": "solar:target-line-duotone",
+									"title": "Impactful",
+									"description": "100% of donations directly support our programs and initiatives"
+								}
+							]
+						},
+						{
+							"kind": "cta",
+							"buttons": [
+								{
+									"href": "https://donate.semio.community/b/cNiaEX4ZE07R8Wj8Yva7C00",
+									"label": "Donate Now"
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "box",
+					"look": "surface",
+					"children": [
+						{
+							"kind": "heading",
+							"text": "Other Ways to Give",
+							"level": 3
+						},
+						{
+							"kind": "pillars",
+							"compact": true,
+							"items": [
+								{
+									"icon": "solar:buildings-2-line-duotone",
+									"title": "Corporate Sponsorship",
+									"description": "Partner with us through corporate giving programs"
+								},
+								{
+									"icon": "solar:gift-line-duotone",
+									"title": "In-Kind Donations",
+									"description": "Donate equipment, software licenses, or services"
+								},
+								{
+									"icon": "solar:hand-money-line-duotone",
+									"title": "Planned Giving",
+									"description": "Include Semio Community in your estate planning"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "volunteer",
+			"title": "Join the Community",
+			"subtitle": "Share your skills and passion to advance human-centered robotics and AI",
+			"variant": "secondary",
+			"blocks": [
+				{
+					"kind": "box",
+					"look": "highlight",
+					"children": [
+						{
+							"kind": "heading",
+							"text": "Volunteer Benefits",
+							"level": 3,
+							"look": "featureCompact"
+						},
+						{
+							"kind": "checklist",
+							"icon": "solar:check-circle-bold",
+							"items": [
+								{
+									"title": "Professional Network",
+									"description": "Connect with researchers and professionals in robotics and AI"
+								},
+								{
+									"title": "Skill Development",
+									"description": "Gain hands-on experience with cutting-edge robotics and AI technologies"
+								},
+								{
+									"title": "Recognition",
+									"description": "Receive certificates and LinkedIn recommendations"
+								},
+								{
+									"title": "Flexible Commitment",
+									"description": "Choose projects that fit your schedule and interests"
+								}
+							]
+						},
+						{
+							"kind": "cta",
+							"buttons": [
+								{
+									"href": "https://forms.gle/5iiaThSsGUMzXWsu6",
+									"label": "Sign Up as Volunteer",
+									"variant": "secondary"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "mailing-list",
+			"title": "Join Our Mailing List",
+			"subtitle": "Stay connected with the latest news, events, and opportunities",
+			"variant": "tertiary",
+			"blocks": [
+				{
+					"kind": "box",
+					"look": "surfaceLighter",
+					"children": [
+						{
+							"kind": "columns",
+							"columns": [
+								[
+									{
+										"kind": "heading",
+										"text": "What You'll Receive:",
+										"level": 3,
+										"look": "column"
+									},
+									{
+										"kind": "iconList",
+										"items": [
+											{
+												"icon": "solar:letter-line-duotone",
+												"text": "Regular newsletter with community updates"
+											},
+											{
+												"icon": "solar:calendar-mark-line-duotone",
+												"text": "Early announcements for events and workshops"
+											},
+											{
+												"icon": "solar:test-tube-line-duotone",
+												"text": "Research highlights and findings"
+											},
+											{
+												"icon": "solar:users-group-two-rounded-line-duotone",
+												"text": "Volunteer and collaboration opportunities"
+											}
+										]
+									}
+								],
+								[
+									{
+										"kind": "heading",
+										"text": "Sign Up:",
+										"level": 3,
+										"look": "column"
+									},
+									{
+										"kind": "button",
+										"button": {
+											"href": "https://forms.gle/5iiaThSsGUMzXWsu6",
+											"label": "Connect with Us",
+											"variant": "tertiary",
+											"fullWidth": true
+										}
+									}
+								]
+							]
+						},
+						{
+							"kind": "finePrint",
+							"text": "We respect your privacy and never share your information with third parties."
+						}
+					]
+				}
+			]
+		}
+	]
+}

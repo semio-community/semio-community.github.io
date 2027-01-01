@@ -1,20 +1,6 @@
 ---
-import SiteShell from "@/layouts/SiteShell.astro";
-import ServicesPage from "@/react-pages/services/ServicesPage";
-
-const meta = {
-  title: "Services",
-  description:
-    "Comprehensive support services for robotics hardware development, software engineering, and research programs in human-robot interaction",
-};
-const ogImage = "/og/services.png";
+import DataPage from "@/layouts/DataPage.astro";
+import data from "@/page-data/services.json";
 ---
 
-    <SiteShell
-  title={meta.title}
-  description={meta.description}
-  ogImage={ogImage}
-  containerClassName="max-w-6xl"
->
-      <ServicesPage />
-    </SiteShell>
+<DataPage data={data} />

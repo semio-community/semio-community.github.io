@@ -18,10 +18,11 @@ interface Props {
 }
 
 const { to } = Astro.props as Props;
+const newHost = to.startsWith("https://") ? new URL(to).host : undefined;
 ---
 
 <RedirectPage
   to={to}
   title="This page has moved"
-  description="Redirecting you to its new address."
+  description={newHost ? `This page is now on ${newHost}. Redirecting you there.` : "Redirecting you to its new address."}
 />
