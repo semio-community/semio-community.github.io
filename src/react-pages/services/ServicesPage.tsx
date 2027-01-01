@@ -116,7 +116,7 @@ const content: MarketingPageContent = {
 			title: "Research Services",
 			subtitle: "Comprehensive support for conducting replicable HRI research and studies",
 			variant: "tertiary",
-			containerClassName: "max-w-5xl mx-auto",
+			containerClassName: "max-w-6xl mx-auto",
 			blocks: [
 				{
 					kind: "featureCards",
@@ -141,7 +141,7 @@ const content: MarketingPageContent = {
 			id: "benefits",
 			title: "Why Choose Our Services?",
 			subtitle: "Benefits of working with the Semio Community",
-			containerClassName: "max-w-5xl mx-auto",
+			containerClassName: "max-w-6xl mx-auto",
 			blocks: [
 				{
 					kind: "benefits",
