@@ -46,7 +46,6 @@ const content: ContentPageContent = {
 			id: "donate",
 			title: "Support Semio Community",
 			subtitle: "Your donations enable us to advance open science in robotics",
-			width: "5xl",
 			blocks: [
 				{
 					kind: "box",
@@ -139,7 +138,6 @@ const content: ContentPageContent = {
 			subtitle:
 				"Share your skills and passion to advance human-centered robotics and AI",
 			variant: "secondary",
-			width: "5xl",
 			blocks: [
 				{
 					kind: "box",
@@ -194,7 +192,6 @@ const content: ContentPageContent = {
 			title: "Join Our Mailing List",
 			subtitle: "Stay connected with the latest news, events, and opportunities",
 			variant: "tertiary",
-			width: "4xl",
 			blocks: [
 				{
 					kind: "box",

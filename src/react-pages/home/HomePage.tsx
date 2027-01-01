@@ -67,7 +67,7 @@ export default function HomePage({ projectCount, featuredEventCount, featuredEve
 					},
 				]}
 			>
-				<p className="text-center text-color-600 dark:text-color-400 mb-4">
+				<p className="esc-text text-center text-color-600 dark:text-color-400 mb-4">
 					Gather with the community at our events, which explore on a broad range of topics,
 					including, but not limited to, human-centered robot hardware, software, and research that,
 					with reasonable effort, can be incorporated into the design, development, or deployment of

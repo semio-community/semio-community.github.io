@@ -70,7 +70,7 @@ export default function ProgramsSection({
 		>
 			<div
 				className={clsx(
-					"max-w-5xl mx-auto px-4 sm:px-6 lg:px-0 overflow-x-hidden mb-8",
+					"overflow-x-hidden mb-8",
 					gridClassName,
 				)}
 			>

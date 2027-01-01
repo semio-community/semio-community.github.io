@@ -106,7 +106,7 @@ export default function PartnersSection({
 			variant="tertiary"
 			className={className}
 		>
-			<div className="max-w-4xl mx-auto">
+			<div>
 				<div
 					className={`bg-special-lighter rounded-lg p-8 border border-special backdrop-blur-lg ${
 						cardClassName || ""
@@ -114,7 +114,7 @@ export default function PartnersSection({
 				>
 					{/* Description copy */}
 					{description ? (
-						<p className="text-lg leading-relaxed text-center mb-6">
+						<p className="esc-text text-lg leading-relaxed text-center mb-6">
 							{typeof description === "string" ? description : description}
 						</p>
 					) : null}

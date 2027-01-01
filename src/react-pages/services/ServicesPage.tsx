@@ -59,7 +59,6 @@ export const servicesSections: ContentPageContent["sections"] = [
 		subtitle:
 			"Comprehensive support for scaling robotics hardware development and deployment",
 		variant: "primary",
-		width: "6xl",
 		blocks: [
 			{
 				kind: "featureCards",
@@ -85,7 +84,6 @@ export const servicesSections: ContentPageContent["sections"] = [
 		title: "Software Services",
 		subtitle: "Supporting the transition from research code to production-ready systems",
 		variant: "secondary",
-		width: "6xl",
 		blocks: [
 			{
 				kind: "featureCards",
@@ -112,7 +110,6 @@ export const servicesSections: ContentPageContent["sections"] = [
 		title: "Research Services",
 		subtitle: "Comprehensive support for conducting replicable HRI research and studies",
 		variant: "tertiary",
-		width: "5xl",
 		blocks: [
 			{
 				kind: "featureCards",
@@ -137,7 +134,6 @@ export const servicesSections: ContentPageContent["sections"] = [
 		id: "benefits",
 		title: "Why Choose Our Services?",
 		subtitle: "Benefits of working with the Semio Community",
-		width: "5xl",
 		blocks: [
 			{
 				kind: "benefits",
@@ -154,7 +150,6 @@ export const servicesSections: ContentPageContent["sections"] = [
 		id: "process",
 		title: "How It Works",
 		subtitle: "Simple steps to access our services",
-		width: "4xl",
 		blocks: [
 			{
 				kind: "steps",
@@ -169,7 +164,6 @@ export const servicesSections: ContentPageContent["sections"] = [
 	},
 	{
 		id: "get-started",
-		width: "4xl",
 		align: "center",
 		blocks: [
 			{
